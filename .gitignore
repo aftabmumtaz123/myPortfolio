@@ -1,7 +1,10 @@
 node_modules
+.next
+out
 dist
+coverage
 .env
-.env.*
-!.env.example
-.vite
+.env.local
+.env.*.local
 .DS_Store
+*.log
