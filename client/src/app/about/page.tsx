@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 
@@ -75,18 +73,14 @@ export default function AboutPage() {
           <p className="mb-3 font-mono text-xs uppercase tracking-[.2em] text-lavender">How we work</p>
           <div className="grid gap-4 md:grid-cols-3">
             {principles.map(({ icon, title, text }, index) => (
-              <motion.div
+              <div
                 key={title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: .2 }}
-                transition={{ duration: .5, delay: index * .08 }}
-                className="rounded-2xl border border-white/[.08] bg-panel p-6"
+                className="rounded-2xl border border-white/[.08] bg-panel p-6 transition-transform duration-300 hover:-translate-y-1"
               >
                 <div className="mb-8 text-lavender"><PrincipleIcon name={icon} /></div>
                 <h2 className="font-display text-xl font-semibold text-white">{title}</h2>
                 <p className="mt-3 text-sm leading-7 text-muted">{text}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -96,7 +90,12 @@ export default function AboutPage() {
           <div className="mt-5 flex flex-wrap gap-2">
             {["Node.js", "Express.js", "TypeScript", "MongoDB", "PostgreSQL", "React", "Next.js", "REST API design", "Authentication", "Socket.IO"].map((skill) => <span key={skill} className="rounded-full border border-white/10 bg-white/[.03] px-3.5 py-2 text-xs text-white/70">{skill}</span>)}
           </div>
-          <Link href="/projects" className="mt-8 inline-flex items-center gap-2 text-sm text-lavender transition hover:text-white">Explore our work <ArrowUpRight size={16} /></Link>
+          <Link href="/projects" className="mt-8 inline-flex items-center gap-2 text-sm text-lavender transition hover:text-white">
+            Explore our work
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </Link>
         </div>
       </section>
     </PageShell>
