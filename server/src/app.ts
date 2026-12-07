@@ -12,6 +12,11 @@ import { errorHandler } from "./middleware/error-handler";
 
 const app = express();
 
+// Vercel runs Express behind a reverse proxy and forwards the client IP
+// in X-Forwarded-For. Trust the single proxy hop so express-rate-limit
+// can safely determine the originating client IP.
+app.set("trust proxy", 1);
+
 app.disable("x-powered-by");
 app.use(helmet());
 app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
