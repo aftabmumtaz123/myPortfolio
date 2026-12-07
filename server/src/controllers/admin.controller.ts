@@ -9,9 +9,10 @@ import { Service } from "../models/service.model";
 import { Testimonial } from "../models/testimonial.model";
 import { Message } from "../models/message.model";
 import { ApiError } from "../utils/api-error";
+import { SiteSettings } from "../models/site-settings.model";
 
 const collections: Record<string, { model: Model<any>; fields: string[]; sort: Record<string, 1 | -1> }> = {
-  projects: { model: Project, fields: ["slug", "name", "category", "summary", "overview", "problem", "approach", "features", "stack", "status", "featured", "sortOrder", "accent", "coverImage", "gallery", "liveUrl", "repositoryUrl"], sort: { sortOrder: 1, createdAt: -1 } },
+  projects: { model: Project, fields: ["slug", "name", "category", "summary", "overview", "problem", "approach", "features", "stack", "status", "featured", "sortOrder", "accent", "coverImage", "gallery", "liveUrl", "repositoryUrl", "seoTitle", "seoDescription", "seoImage"], sort: { sortOrder: 1, createdAt: -1 } },
   categories: { model: Category, fields: ["name", "slug", "description", "sortOrder", "isActive"], sort: { sortOrder: 1, name: 1 } },
   skills: { model: Skill, fields: ["name", "category", "proficiency", "sortOrder", "isVisible"], sort: { category: 1, sortOrder: 1 } },
   experience: { model: Experience, fields: ["role", "company", "location", "employmentType", "startDate", "endDate", "isCurrent", "description", "highlights", "sortOrder", "isVisible"], sort: { sortOrder: 1, startDate: -1 } },
@@ -96,4 +97,36 @@ export async function updateMessage(req: Request, res: Response): Promise<void> 
   const item = await Message.findByIdAndUpdate(req.params.id, { status }, { new: true, runValidators: true });
   if (!item) throw new ApiError(404, "Message not found.");
   res.json({ success: true, data: item });
+}
+
+
+const settingsFields = ["siteTitle", "siteDescription", "keywords", "ogImage", "canonicalUrl", "twitterHandle", "robotsIndex", "publicTheme", "accentColor", "brandName", "brandTagline", "heroHeadline", "heroDescription", "availabilityLabel"];
+export async function getAdminSettings(_req: Request, res: Response): Promise<void> {
+  const settings = await SiteSettings.findOneAndUpdate({ key: "global" }, { $setOnInsert: { key: "global" } }, { new: true, upsert: true, setDefaultsOnInsert: true }).lean();
+  res.json({ success: true, data: settings });
+}
+export async function updateAdminSettings(req: Request, res: Response): Promise<void> {
+  const payload = pickAllowed(req.body, settingsFields);
+  if (payload.siteTitle !== undefined && (typeof payload.siteTitle !== "string" || payload.siteTitle.length > 120)) throw new ApiError(400, "Site title must be a string up to 120 characters.");
+  if (payload.siteDescription !== undefined && (typeof payload.siteDescription !== "string" || payload.siteDescription.length > 320)) throw new ApiError(400, "Site description must be a string up to 320 characters.");
+  if (payload.keywords !== undefined && (!Array.isArray(payload.keywords) || payload.keywords.some((item) => typeof item !== "string" || item.length > 60))) throw new ApiError(400, "Keywords must be an array of short strings.");
+  for (const key of ["ogImage", "canonicalUrl"] as const) {
+    if (payload[key] !== undefined && typeof payload[key] !== "string") throw new ApiError(400, `${key} must be a string.`);
+    const value = payload[key];
+    if (typeof value === "string" && value.trim()) {
+      try { const parsed = new URL(value); if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Invalid protocol"); }
+      catch { throw new ApiError(400, `${key} must be a valid HTTP or HTTPS URL.`); }
+    }
+  }
+  if (payload.robotsIndex !== undefined && typeof payload.robotsIndex !== "boolean") throw new ApiError(400, "robotsIndex must be a boolean.");
+  if (payload.publicTheme !== undefined && !["dark", "light", "system"].includes(String(payload.publicTheme))) throw new ApiError(400, "publicTheme must be dark, light or system.");
+  if (payload.accentColor !== undefined && (typeof payload.accentColor !== "string" || !/^#[0-9A-Fa-f]{6}$/.test(payload.accentColor))) throw new ApiError(400, "accentColor must be a six-digit hex color.");
+  const textLimits: Record<string, number> = { brandName: 60, brandTagline: 120, heroHeadline: 180, heroDescription: 420, availabilityLabel: 80 };
+  for (const [key, limit] of Object.entries(textLimits)) {
+    const value = payload[key];
+    if (value !== undefined && (typeof value !== "string" || value.length > limit)) throw new ApiError(400, `${key} must be a string up to ${limit} characters.`);
+  }
+  if (Array.isArray(payload.keywords) && payload.keywords.length > 30) throw new ApiError(400, "Use no more than 30 SEO keywords.");
+  const settings = await SiteSettings.findOneAndUpdate({ key: "global" }, { $set: payload, $setOnInsert: { key: "global" } }, { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+  res.json({ success: true, data: settings, message: "SEO settings saved." });
 }

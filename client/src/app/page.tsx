@@ -1,151 +1,152 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
-  ArrowDown, ArrowUpRight, Braces, Database, Github, Linkedin,
-  Mail, Server, ShieldCheck, Workflow, Zap
+  ArrowRight, ArrowUpRight, Blocks, Code2, Database,
+  Layers3, Network, ShieldCheck, Workflow, Zap
 } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
-import { ProjectCard } from "@/components/project-card";
-import { projects } from "@/data/projects";
+import { FeaturedWork } from "@/components/featured-work";
+import { SkillsCarousel } from "@/components/skills-carousel";
 import { SectionHeading } from "@/components/section-heading";
 
-const capabilities = [
-  { icon: Server, title: "Backend engineering", detail: "Maintainable server-side applications and business logic." },
-  { icon: Database, title: "Database design", detail: "Structured data models, queries and persistence." },
-  { icon: ShieldCheck, title: "API & auth", detail: "Secure REST APIs, validation and authentication flows." },
-  { icon: Workflow, title: "Product integration", detail: "Connecting services into cohesive user experiences." },
+const services = [
+  { icon: Blocks, title: "Custom software development", detail: "Purpose-built web applications and platforms shaped around the way your business works.", tone: "teal" },
+  { icon: Network, title: "Backend & API engineering", detail: "Reliable APIs, authentication, integrations and data foundations designed to scale.", tone: "violet" },
+  { icon: Workflow, title: "Product engineering", detail: "From early product direction to implementation, refinement and deployment.", tone: "amber" },
 ];
 
-const stack = ["Node.js", "Express.js", "TypeScript", "MongoDB", "PostgreSQL", "React", "Next.js", "REST APIs"];
+type BrandSettings = {
+  brandName: string;
+  brandTagline: string;
+  heroHeadline: string;
+  heroDescription: string;
+  availabilityLabel: string;
+};
+const brandDefaults: BrandSettings = {
+  brandName: "DevStak",
+  brandTagline: "Software development · Product engineering · Backend systems",
+  heroHeadline: "Empower businesses. Engineer digital excellence.",
+  heroDescription: "We design and build reliable digital products, scalable backend systems and modern web applications for ambitious businesses.",
+  availabilityLabel: "AVAILABLE FOR SELECT PROJECTS",
+};
+
+function HeroManifesto() {
+  return (
+    <div className="hero-manifesto relative mx-auto w-full max-w-[510px]">
+      <div className="hero-manifesto-glow" aria-hidden="true" />
+      <div className="hero-manifesto-card relative overflow-hidden rounded-[28px] border border-[var(--border)] p-6 sm:p-8">
+        <div className="flex items-center justify-between border-b border-[var(--border)] pb-5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] text-lavender"><Code2 size={18}/></span>
+            <div><p className="text-sm font-semibold">DevStak Engineering</p><p className="mt-0.5 font-mono text-[9px] tracking-[.16em] text-muted">PRODUCT SYSTEMS / 001</p></div>
+          </div>
+          <span className="rounded-full border border-[var(--border)] px-3 py-1.5 font-mono text-[9px] tracking-wider text-muted">BUILD / SCALE</span>
+        </div>
+        <div className="py-8">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[.2em] text-lavender">From idea to infrastructure</p>
+          <p className="max-w-sm font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Thoughtful products. <span className="hero-headline-accent">Solid engineering.</span></p>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-muted">A clear path from product thinking to dependable software, built around your business.</p>
+        </div>
+        <div className="grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-5">
+          {[{ number: "01", label: "Discover" }, { number: "02", label: "Engineer" }, { number: "03", label: "Deliver" }].map((item) => (
+            <div key={item.number} className="rounded-xl bg-[var(--surface-soft)] p-3">
+              <span className="font-mono text-[10px] text-lavender">{item.number}</span>
+              <p className="mt-2 text-xs font-semibold">{item.label}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between text-[10px] text-muted">
+          <span className="font-mono tracking-[.14em]">ENGINEERED WITH PURPOSE</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400"/> Available for select projects</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function HomePage() {
+  const [brand, setBrand] = useState<BrandSettings>(brandDefaults);
+  useEffect(() => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+    fetch(`${apiUrl}/settings`).then((response) => response.ok ? response.json() : null)
+      .then((payload: { data?: Partial<BrandSettings> } | null) => {
+        if (payload?.data) {
+          const saved = { ...brandDefaults, ...payload.data };
+          if (saved.heroHeadline === "We engineer the systems behind ambitious digital products.") saved.heroHeadline = brandDefaults.heroHeadline;
+          if (saved.brandTagline === "Digital Products. Engineered to Scale.") saved.brandTagline = brandDefaults.brandTagline;
+          setBrand(saved);
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
   return (
     <PageShell>
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px]">
-        <div className="grid-bg absolute inset-0 opacity-60" />
-        <div className="absolute left-1/2 top-[-230px] h-[560px] w-[760px] -translate-x-1/2 rounded-full bg-purple/15 blur-[130px]" />
+      <div className="hero-atmosphere pointer-events-none absolute inset-x-0 top-0 -z-10 h-[790px]" aria-hidden="true">
+        <div className="hero-ambient hero-ambient-amber"/><div className="hero-ambient hero-ambient-teal"/><div className="hero-ambient hero-ambient-violet"/>
+        <div className="hero-grid absolute inset-0"/>
       </div>
 
-      <section className="mx-auto grid min-h-[680px] max-w-7xl items-center gap-14 px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:pt-20">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-purple/25 bg-purple/[0.08] px-3.5 py-2 font-mono text-[11px] tracking-wide text-lavender">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-            AVAILABLE FOR SELECT PROJECTS
+      <section className="agency-hero relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-5 overflow-hidden px-5 pb-20 pt-12 sm:px-8 lg:min-h-[690px] lg:grid-cols-[1.08fr_.92fr] lg:gap-3 lg:pt-8">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="relative z-10">
+          <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3.5 py-2 font-mono text-[10px] tracking-[.16em] text-lavender">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />{brand.availabilityLabel}
           </div>
-          <p className="mb-4 font-mono text-sm text-white/45">Hi, I&apos;m Aftab Mumtaz.</p>
-          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.06] tracking-[-.045em] text-white sm:text-6xl lg:text-[4.6rem]">
-            I build the <span className="text-gradient">systems</span> behind great digital products.
+          <p className="mb-5 font-mono text-[11px] uppercase tracking-[.2em] text-muted">{brand.brandTagline}</p>
+          <h1 className="max-w-[760px] font-display text-[clamp(2.8rem,6.2vw,5.7rem)] font-semibold leading-[.99] tracking-[-.055em]">
+            {brand.heroHeadline.split(".").map((part, index, all) => <span key={`${part}-${index}`} className={index === 1 ? "hero-headline-accent" : ""}>{part}{index < all.length - 1 ? "." : ""}{index === 0 ? <br/> : " "}</span>)}
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">
-            Backend-focused software developer crafting reliable APIs, thoughtful data
-            architectures and full-stack applications that solve real problems.
-          </p>
+          <p className="mt-7 max-w-[590px] text-base leading-8 text-muted sm:text-lg">{brand.heroDescription}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/projects" className="group inline-flex items-center gap-2 rounded-full bg-purple px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-violet-500">
-              Explore my work <ArrowUpRight size={17} />
-            </Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3.5 text-sm font-medium text-white/75 transition hover:border-white/25 hover:text-white">
-              Get in touch <Mail size={16} />
-            </Link>
+            <Link href="/contact" className="hero-primary-cta inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5">Book a consultation <ArrowUpRight size={17}/></Link>
+            <Link href="/services" className="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold transition hover:text-lavender">Explore our services <ArrowRight size={16}/></Link>
           </div>
-          <div className="mt-12 flex items-center gap-5 text-white/40">
-            <Link href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub" className="transition hover:text-white"><Github size={19} /></Link>
-            <Link href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition hover:text-white"><Linkedin size={19} /></Link>
-            <span className="h-px w-12 bg-white/15" />
-            <span className="font-mono text-[11px] tracking-wider">SOUTH PUNJAB, PK</span>
+          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-muted">
+            <span className="inline-flex items-center gap-2"><Code2 size={15}/> Engineering-led</span><span className="h-4 w-px bg-[var(--border)]"/>
+            <span className="inline-flex items-center gap-2"><Database size={15}/> Data-focused</span><span className="h-4 w-px bg-[var(--border)]"/>
+            <span className="font-mono text-[10px] tracking-[.12em]">SOUTH PUNJAB · WORKING WORLDWIDE</span>
           </div>
         </motion.div>
-
-        <motion.div initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }} className="relative mx-auto w-full max-w-[470px]">
-          <div className="absolute -inset-8 rounded-[40px] bg-purple/10 blur-3xl" />
-          <div className="glass relative rounded-[28px] p-5 shadow-glow sm:p-7">
-            <div className="mb-7 flex items-center justify-between">
-              <div className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-400/70" /><i className="h-2.5 w-2.5 rounded-full bg-amber-300/70" /><i className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" /></div>
-              <span className="font-mono text-[10px] text-white/35">developer.ts</span>
-            </div>
-            <div className="space-y-3 font-mono text-xs leading-6 sm:text-sm">
-              <p><span className="text-fuchsia-300">const</span> <span className="text-sky-200">developer</span> = {"{"}</p>
-              <p className="pl-5"><span className="text-white/45">name:</span> <span className="text-emerald-300">&quot;Aftab Mumtaz&quot;</span>,</p>
-              <p className="pl-5"><span className="text-white/45">focus:</span> <span className="text-emerald-300">&quot;Backend Engineering&quot;</span>,</p>
-              <p className="pl-5"><span className="text-white/45">builds:</span> [</p>
-              <p className="pl-10 text-amber-200">&quot;Scalable APIs&quot;,</p>
-              <p className="pl-10 text-amber-200">&quot;Data-driven systems&quot;,</p>
-              <p className="pl-10 text-amber-200">&quot;Useful products&quot;</p>
-              <p className="pl-5">],</p>
-              <p className="pl-5"><span className="text-white/45">mindset:</span> <span className="text-emerald-300">&quot;Build with purpose&quot;</span></p>
-              <p>{"};"}</p>
-              <p className="pt-2 text-purple">{"// "}Turning complex problems into clean solutions.</p>
-            </div>
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/[.07] bg-white/[.03] p-4">
-                <Server size={18} className="mb-3 text-lavender" />
-                <p className="text-sm font-semibold text-white">Backend first</p>
-                <p className="mt-1 text-xs text-muted">Architecture & APIs</p>
-              </div>
-              <div className="rounded-2xl border border-white/[.07] bg-white/[.03] p-4">
-                <Database size={18} className="mb-3 text-lavender" />
-                <p className="text-sm font-semibold text-white">Data focused</p>
-                <p className="mt-1 text-xs text-muted">Reliable foundations</p>
-              </div>
-            </div>
-          </div>
-          <div className="absolute -bottom-5 -right-3 rounded-2xl border border-purple/25 bg-[#171323] px-4 py-3 shadow-xl sm:-right-7">
-            <p className="font-mono text-[10px] text-white/40">CURRENT MODE</p>
-            <p className="mt-1 text-sm font-medium text-lavender">Build. Learn. Improve.</p>
-          </div>
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75, delay: .12 }} className="relative z-10 py-8 lg:py-0">
+          <HeroManifesto/>
         </motion.div>
       </section>
 
-      <section id="work" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8">
-        <SectionHeading eyebrow="Selected work / 01" title="A few things I&apos;ve been building." description="A selection of products and experiments across full-stack development, backend systems and practical web tools." />
-        <div className="grid gap-4 md:grid-cols-3">
-          {projects.slice(0, 3).map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
+      <section className="mx-auto max-w-7xl px-5 pb-24 pt-5 sm:px-8">
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+          <div><p className="mb-2 font-mono text-[10px] uppercase tracking-[.22em] text-lavender">What we do / 01</p><h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Engineering that moves your product forward.</h2></div>
+          <Link href="/services" className="inline-flex items-center gap-2 text-sm font-medium text-lavender hover:text-[var(--foreground)]">All services <ArrowUpRight size={15}/></Link>
         </div>
-        <div className="mt-8 text-center">
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-lavender transition hover:text-white">View all projects <ArrowUpRight size={16} /></Link>
+        <div className="grid gap-3 md:grid-cols-3">
+          {services.map(({ icon: Icon, title, detail, tone }, index) => <motion.article key={title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: index * .1, ease: "easeOut" }} className={`service-tile service-${tone} group rounded-2xl p-6 sm:p-7`}>
+            <div className="mb-10 flex items-center justify-between"><span className="font-mono text-[10px] tracking-widest text-muted">0{index + 1} / SERVICE</span><Icon size={22} className="service-icon"/></div>
+            <h3 className="max-w-xs font-display text-xl font-semibold tracking-tight">{title}</h3><p className="mt-3 max-w-sm text-sm leading-7 text-muted">{detail}</p>
+            <Link href="/services" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold">Learn more <ArrowUpRight size={15} className="transition group-hover:translate-x-1 group-hover:-translate-y-1"/></Link>
+          </motion.article>)}
         </div>
       </section>
 
-      <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <SectionHeading eyebrow="How I think / 02" title="Strong foundations make better products." description="I enjoy working where application logic, data and product experience meet." />
-            <p className="max-w-md text-sm leading-7 text-muted">My approach is to understand the problem first, design a dependable foundation, and build software that remains clear as it grows.</p>
-          </div>
+      <FeaturedWork />
+
+      <section id="approach" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: .65 }} className="grid gap-10 rounded-[28px] border border-[var(--border)] bg-[var(--panel)] p-7 sm:p-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <div><p className="mb-3 font-mono text-[10px] uppercase tracking-[.22em] text-lavender">How we think / 03</p><h2 className="max-w-lg font-display text-3xl font-semibold tracking-tight sm:text-4xl">Strong foundations make better products.</h2><p className="mt-5 max-w-lg text-sm leading-7 text-muted">We bring product thinking and engineering discipline together: understand the problem, design a dependable foundation, and build software that remains clear as it grows.</p><Link href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-lavender">Meet DevStak <ArrowUpRight size={15}/></Link></div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {capabilities.map(({ icon: Icon, title, detail }) => (
-              <div key={title} className="rounded-2xl border border-white/[.08] bg-panel p-5 transition hover:border-purple/30">
-                <Icon size={20} className="mb-7 text-lavender" />
-                <h3 className="font-display text-lg font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{detail}</p>
-              </div>
-            ))}
+            {[{icon: Layers3,title:"Product thinking",text:"Practical technical decisions aligned with real business goals."},{icon: Database,title:"Data architecture",text:"Structured models and reliable persistence."},{icon: ShieldCheck,title:"Security by design",text:"Thoughtful authentication, validation and access control."},{icon: Zap,title:"Reliable delivery",text:"Maintainable implementation and deployment-ready foundations."}].map(({icon:Icon,title,text})=><div key={title} className="capability-card rounded-2xl border border-[var(--border)] p-5"><Icon size={20} className="mb-7 text-lavender"/><h3 className="font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{text}</p></div>)}
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      <section id="services" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8">
-        <SectionHeading eyebrow="Tools of the trade / 03" title="The stack I work with." description="A practical toolkit for building modern web applications and dependable backend services." />
-        <div className="flex flex-wrap gap-3">
-          {stack.map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/[.035] px-5 py-3 text-sm text-white/75 transition hover:border-purple/40 hover:bg-purple/10 hover:text-white">{item}</span>)}
-        </div>
+      <SkillsCarousel />
+
+      <section className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65 }} className="agency-contact-panel relative overflow-hidden rounded-[30px] border border-[var(--border)] px-7 py-14 text-center sm:px-12 sm:py-20">
+          <div className="relative"><p className="mb-4 font-mono text-[10px] uppercase tracking-[.22em] text-lavender">Have a product in mind?</p><h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">Let&apos;s engineer something <span className="hero-headline-accent">remarkable.</span></h2><p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-muted">Tell us what you&apos;re working on. We&apos;ll help you explore the right way to bring it to life.</p><Link href="/contact" className="hero-primary-cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold">Start a conversation <ArrowUpRight size={16}/></Link></div>
+        </motion.div>
       </section>
-
-      <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-24 pt-12 sm:px-8">
-        <div className="relative overflow-hidden rounded-[32px] border border-purple/20 bg-[#151020] px-7 py-14 text-center sm:px-12 sm:py-20">
-          <div className="absolute left-1/2 top-0 h-64 w-96 -translate-x-1/2 rounded-full bg-purple/20 blur-[100px]" />
-          <div className="relative">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[.22em] text-lavender">Have a project in mind?</p>
-            <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Let&apos;s build something <span className="text-gradient">meaningful.</span></h2>
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-muted">Tell me what you&apos;re working on. I&apos;d be glad to explore how I can help.</p>
-            <a href="/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-purple px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-violet-500">Contact details will be added <ArrowUpRight size={17} /></a>
-          </div>
-        </div>
-      </section>
-
-
     </PageShell>
   );
 }

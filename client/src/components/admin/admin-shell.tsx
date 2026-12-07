@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Activity, BriefcaseBusiness, ChevronRight, Code2, GraduationCap, LayoutDashboard, LogOut, Mail, Menu, MessageSquareQuote, Puzzle, Settings2, Wrench, X } from "lucide-react";
 import { adminFetch } from "@/lib/admin-api";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 const nav = [
   { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -16,6 +17,8 @@ const nav = [
   { href: "/admin/content/education", label: "Education", icon: GraduationCap },
   { href: "/admin/content/services", label: "Services", icon: Wrench },
   { href: "/admin/content/testimonials", label: "Testimonials", icon: MessageSquareQuote },
+  { href: "/admin/appearance", label: "Appearance & brand", icon: Settings2 },
+  { href: "/admin/settings", label: "SEO & site settings", icon: Settings2 },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -63,7 +66,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="lg:pl-[260px]">
         <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-white/[.07] bg-[#09090f]/85 px-5 backdrop-blur-xl sm:px-8">
           <div className="flex items-center gap-3"><button onClick={() => setMenuOpen(true)} className="rounded-lg border border-white/10 p-2 text-white/60 lg:hidden" aria-label="Open menu"><Menu size={18}/></button><div><p className="text-[10px] uppercase tracking-[.2em] text-white/30">DevStak workspace</p><p className="text-sm font-medium">Portfolio management</p></div></div>
-          <Link href="/" target="_blank" className="rounded-full border border-white/10 px-3 py-2 text-xs text-white/55 transition hover:border-purple/40 hover:text-white">View website ↗</Link>
+          <div className="flex items-center gap-2"><ThemeToggle compact /><Link href="/" target="_blank" className="rounded-full border border-white/10 px-3 py-2 text-xs text-white/55 transition hover:border-purple/40 hover:text-white">View website ↗</Link></div>
         </header>
         <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">{children}</main>
       </div>

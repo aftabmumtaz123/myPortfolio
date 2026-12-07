@@ -9,6 +9,8 @@ import { Testimonial } from "../models/testimonial.model";
 import { Message } from "../models/message.model";
 import { contactSchema } from "../validators/contact.validator";
 import { ApiError } from "../utils/api-error";
+import { SiteSettings } from "../models/site-settings.model";
+import { sendContactNotification } from "../services/email.service";
 
 const parseLimit = (value: unknown, fallback = 50): number => {
   const parsed = Number(value);
@@ -67,6 +69,11 @@ export async function listTestimonials(_req: Request, res: Response): Promise<vo
   res.status(200).json({ success: true, data: testimonials });
 }
 
+export async function getPublicSettings(_req: Request, res: Response): Promise<void> {
+  const settings = await SiteSettings.findOne({ key: "global" }).select("-key -__v").lean();
+  res.json({ success: true, data: settings || { siteTitle: "DevStak — Software Development Agency", siteDescription: "Digital products, engineered to scale.", keywords: [], ogImage: "", canonicalUrl: "", twitterHandle: "", robotsIndex: true, publicTheme: "dark", accentColor: "#8B5CF6", brandName: "DevStak", brandTagline: "Digital Products. Engineered to Scale.", heroHeadline: "We engineer the systems behind ambitious digital products.", heroDescription: "DevStak is a software development agency building reliable web applications, scalable backend systems and thoughtful digital products for growing businesses.", availabilityLabel: "AVAILABLE FOR SELECT PROJECTS" } });
+}
+
 export async function createContactMessage(req: Request, res: Response): Promise<void> {
   const input = contactSchema.parse(req.body);
   // The `website` field is a honeypot: real visitors should leave it empty.
@@ -77,9 +84,12 @@ export async function createContactMessage(req: Request, res: Response): Promise
     budget: input.budget,
     message: input.message,
   });
+  let notificationSent = false;
+  try { notificationSent = await sendContactNotification(input); } catch (error) { console.error("Contact notification email failed:", error); }
   res.status(201).json({
     success: true,
     message: "Thanks for reaching out. Your message has been received.",
+    notificationSent,
     data: { id: message.id },
   });
 }

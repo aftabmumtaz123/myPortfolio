@@ -6,6 +6,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <Link href={`/projects/${project.slug}`} className="group relative block overflow-hidden rounded-3xl border border-white/[.08] bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-purple/35">
       <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent}`} />
+      {project.coverImage ? <img src={project.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition duration-500 group-hover:scale-105 group-hover:opacity-35" /> : null}
       <div className="relative">
         <div className="mb-12 flex items-center justify-between">
           <span className="font-mono text-xs text-white/35">{String(index + 1).padStart(2, "0")} / PROJECT</span>

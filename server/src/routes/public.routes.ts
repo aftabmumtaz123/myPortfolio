@@ -4,6 +4,7 @@ import { asyncHandler } from "../utils/async-handler";
 import { requireDatabase } from "../middleware/require-database";
 import {
   createContactMessage,
+  getPublicSettings,
   getProjectBySlug,
   listCategories,
   listEducation,
@@ -25,6 +26,7 @@ const contactLimiter = rateLimit({
 });
 
 router.use(requireDatabase);
+router.get("/settings", asyncHandler(getPublicSettings));
 router.get("/projects", asyncHandler(listProjects));
 router.get("/projects/:slug", asyncHandler(getProjectBySlug));
 router.get("/categories", asyncHandler(listCategories));

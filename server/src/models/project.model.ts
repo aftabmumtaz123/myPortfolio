@@ -18,6 +18,9 @@ const projectSchema = new Schema({
   gallery: { type: [String], default: [] },
   liveUrl: { type: String, default: "" },
   repositoryUrl: { type: String, default: "" },
+  seoTitle: { type: String, default: "", maxlength: 120 },
+  seoDescription: { type: String, default: "", maxlength: 320 },
+  seoImage: { type: String, default: "" },
 }, { timestamps: true, versionKey: false });
 
 projectSchema.index({ status: 1, featured: -1, sortOrder: 1, createdAt: -1 });

@@ -13,8 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = await getPublicProject(slug);
   return {
-    title: project ? `${project.name} | DevStak` : "Project | DevStak",
-    description: project?.summary,
+    title: project ? project.seoTitle || `${project.name} | DevStak` : "Project | DevStak",
+    description: project?.seoDescription || project?.summary,
+    openGraph: project ? { title: project.seoTitle || `${project.name} | DevStak`, description: project.seoDescription || project.summary, images: project.seoImage || project.coverImage ? [project.seoImage || project.coverImage!] : undefined } : undefined,
   };
 }
 
@@ -37,6 +38,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
 
+        {project.coverImage ? <img src={project.coverImage} alt={`${project.name} project cover`} className="mt-8 max-h-[480px] w-full rounded-3xl border border-white/10 object-cover"/> : null}
+        {project.gallery?.length ? <div className="mt-4 grid gap-3 sm:grid-cols-2">{project.gallery.map((image,index)=><img key={`${image}-${index}`} src={image} alt={`${project.name} gallery ${index+1}`} className="h-56 w-full rounded-2xl border border-white/10 object-cover"/>)}</div> : null}
         <div className="mt-14 grid gap-12 md:grid-cols-[1fr_280px]">
           <div className="space-y-12">
             <section>

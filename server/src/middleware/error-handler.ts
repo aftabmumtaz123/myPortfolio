@@ -4,6 +4,18 @@ import { ApiError } from "../utils/api-error";
 import { env } from "../config/env";
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error && typeof error === "object" && "code" in error) {
+    const code = String(error.code);
+    if (code === "LIMIT_FILE_SIZE") {
+      res.status(413).json({ success: false, message: "Image exceeds the 5 MB upload limit." });
+      return;
+    }
+    if (code.startsWith("LIMIT_")) {
+      res.status(400).json({ success: false, message: "The upload contains too many files or an invalid field." });
+      return;
+    }
+  }
+
   if (error instanceof ZodError) {
     res.status(400).json({
       success: false,

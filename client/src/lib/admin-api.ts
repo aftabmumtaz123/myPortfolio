@@ -15,3 +15,13 @@ export async function adminFetch<T = any>(path: string, options: RequestInit = {
   }
   return payload as T;
 }
+
+export async function adminUpload(file: File, folder = "devstak/projects"): Promise<{ url: string; publicId: string; width?: number; height?: number }> {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("folder", folder);
+  const response = await fetch(`${API_URL}/admin/media`, { method: "POST", credentials: "include", body: form, cache: "no-store" });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.message || `Upload failed (${response.status})`);
+  return payload.data;
+}

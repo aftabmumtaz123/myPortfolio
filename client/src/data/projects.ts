@@ -12,6 +12,11 @@ export type Project = {
   accent: string;
   liveUrl?: string;
   repositoryUrl?: string;
+  coverImage?: string;
+  gallery?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
 };
 
 export const projects: Project[] = [
@@ -85,6 +90,7 @@ export const projects: Project[] = [
       "Responsive full-page layout",
     ],
     stack: ["React", "JavaScript", "CSS"],
+    repositoryUrl: "https://github.com/avicenna-enterprise/roman2urdu.git",
     status: "Project showcase",
     accent: "from-fuchsia-500/25 via-purple-500/5 to-transparent",
   },
@@ -133,6 +139,7 @@ export const projects: Project[] = [
       "Analytics feature planning",
     ],
     stack: ["React", "Node.js", "Express.js", "MongoDB"],
+    repositoryUrl: "https://github.com/avicenna-enterprise/qr-studio.git",
     status: "In development",
     accent: "from-amber-500/20 via-orange-500/5 to-transparent",
   },
@@ -159,4 +166,96 @@ export const projects: Project[] = [
     status: "Project showcase",
     accent: "from-lime-500/20 via-green-500/5 to-transparent",
   },
+
+  {
+    slug: "convertly", name: "Convertly", category: "Web application",
+    summary: "A web project developed during the Avicenna Enterprise Solutions internship.",
+    overview: "Convertly is one of the projects contributed to during the Avicenna Enterprise Solutions internship. Detailed feature and implementation notes can be added from its repository.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Contributed as part of the internship project work."],
+    features: ["Internship project contribution; detailed scope to be confirmed."], stack: [], repositoryUrl: "https://github.com/avicenna-enterprise/covertly-web.git", status: "Project showcase", accent: "from-cyan-500/20 via-sky-500/5 to-transparent",
+  },
+  {
+    slug: "ai-note-taker", name: "AI Note Taker", category: "AI productivity tool",
+    summary: "An AI note-taking project developed during the Avicenna Enterprise Solutions internship.",
+    overview: "AI Note Taker is an internship project. Detailed workflows and implementation specifics are pending repository review.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Contributed as part of the internship project work."],
+    features: ["AI note-taking project; detailed scope to be confirmed."], stack: [], repositoryUrl: "https://github.com/avicenna-enterprise/note_taker_ai_extension.git", status: "Project showcase", accent: "from-indigo-500/20 via-blue-500/5 to-transparent",
+  },
+  {
+    slug: "harvestfresh", name: "HarvestFresh", category: "Web application",
+    summary: "A project developed during the Avicenna Enterprise Solutions internship.",
+    overview: "HarvestFresh is included in the internship project portfolio. Product scope and technical details are pending confirmation.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Contributed as part of the internship project work."],
+    features: ["Detailed feature list to be confirmed."], stack: [], status: "Project showcase", accent: "from-lime-500/20 via-green-500/5 to-transparent",
+  },
+  {
+    slug: "ai-grammar-corrector", name: "AI Grammar Corrector", category: "AI writing tool",
+    summary: "An AI-assisted writing project focused on grammar correction.",
+    overview: "A project exploring AI-assisted grammar improvement. Detailed implementation is pending verification.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Explore an AI-assisted text-improvement workflow."],
+    features: ["Grammar-correction project; detailed scope to be confirmed."], stack: ["JavaScript", "AI integration"], status: "Project showcase", accent: "from-pink-500/20 via-rose-500/5 to-transparent",
+  },
+  {
+    slug: "task-management-system", name: "Task Management System", category: "Productivity application",
+    summary: "A task management project for organizing work and tracking tasks.",
+    overview: "A task management application project. Additional workflow details are pending confirmation.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Structure task-oriented application workflows."],
+    features: ["Task management project; detailed scope to be confirmed."], stack: ["Node.js", "Express.js", "MongoDB", "React"], status: "Project showcase", accent: "from-orange-500/20 via-amber-500/5 to-transparent",
+  },
+  {
+    slug: "video-call-app", name: "Video Call App", category: "Real-time application",
+    summary: "A real-time video calling project using an Express backend and Socket.IO.",
+    overview: "A video-call application project using an Express backend and Socket.IO for real-time communication workflows.",
+    problem: "Real-time communication requires coordinated client and server events.", approach: ["Use an Express backend.", "Integrate Socket.IO for real-time events."],
+    features: ["Video-call application workflow", "Real-time Socket.IO integration"], stack: ["Node.js", "Express.js", "Socket.IO", "JavaScript"], status: "Project showcase", accent: "from-blue-500/20 via-cyan-500/5 to-transparent",
+  },
+  {
+    slug: "blog-app", name: "Blog App", category: "Content application",
+    summary: "A blog application project for publishing and browsing written content.",
+    overview: "A blog application project included in the development portfolio. Further capabilities can be added from its repository.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Build a web application around blog content."],
+    features: ["Blog application project; detailed scope to be confirmed."], stack: ["Node.js", "Express.js", "MongoDB", "React"], status: "Project showcase", accent: "from-violet-500/20 via-fuchsia-500/5 to-transparent",
+  },
+  {
+    slug: "nodejs-blog", name: "NodeJS Blog", category: "Backend application",
+    summary: "A blog project centered on Node.js server-side development.",
+    overview: "A Node.js blog project. Detailed feature claims are intentionally limited pending review of the original repository.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Develop a blog-oriented application with Node.js."],
+    features: ["Node.js blog project; detailed scope to be confirmed."], stack: ["Node.js", "Express.js", "JavaScript"], status: "Project showcase", accent: "from-slate-500/20 via-zinc-500/5 to-transparent",
+  },
+  {
+    slug: "post-scheduler", name: "POST Scheduler", category: "Social media tool",
+    summary: "A social media scheduling project from the internship project inventory.",
+    overview: "POST Scheduler is associated with the social-media-handler repository. Further workflow details are pending source review.",
+    problem: "Detailed product problem statement is pending verification.", approach: ["Project contribution recorded in the internship project inventory."],
+    features: ["Social media scheduling project; detailed scope to be confirmed."], stack: [], repositoryUrl: "https://github.com/avicenna-enterprise/social-media-handler.git", status: "Project showcase", accent: "from-fuchsia-500/20 via-pink-500/5 to-transparent",
+  },
+  {
+    slug: "video-downloader", name: "Video Downloader", category: "Media utility",
+    summary: "A video downloader web project from the internship project inventory.",
+    overview: "Video Downloader is associated with the download-manager-webapp repository. Supported sources and implementation details are pending review.",
+    problem: "Detailed product problem statement is pending verification.", approach: ["Project contribution recorded in the internship project inventory."],
+    features: ["Video downloader project; detailed scope to be confirmed."], stack: [], repositoryUrl: "https://github.com/avicenna-enterprise/download-manager-webapp.git", status: "Project showcase", accent: "from-sky-500/20 via-cyan-500/5 to-transparent",
+  },
+  {
+    slug: "custom-hauling", name: "Custom Hauling", category: "Business application",
+    summary: "A custom hauling business web project from the internship project inventory.",
+    overview: "Custom Hauling is associated with the custom_hauling repository. Its exact business workflows are pending source review.",
+    problem: "Detailed product problem statement is pending verification.", approach: ["Project contribution recorded in the internship project inventory."],
+    features: ["Custom hauling project; detailed scope to be confirmed."], stack: [], repositoryUrl: "https://github.com/avicenna-enterprise/custom_hauling.git", status: "Project showcase", accent: "from-amber-500/20 via-orange-500/5 to-transparent",
+  },
+  {
+    slug: "searchnow", name: "GitHub Profile Finder (SearchNow)", category: "Developer utility",
+    summary: "A GitHub profile search project from the internship project inventory.",
+    overview: "SearchNow is associated with the github-profile-finder repository. Its detailed feature set can be expanded after source review.",
+    problem: "Detailed product problem statement is pending verification.", approach: ["Project contribution recorded in the internship project inventory."],
+    features: ["GitHub profile finder project; detailed scope to be confirmed."], stack: [], repositoryUrl: "https://github.com/avicenna-enterprise/github-profile-finder.git", status: "Project showcase", accent: "from-violet-500/20 via-purple-500/5 to-transparent",
+  },
+  {
+    slug: "lumalink", name: "LumaLink", category: "Web application",
+    summary: "A project from the portfolio; its detailed case study is being prepared.",
+    overview: "LumaLink is included in the project inventory. A verified description, feature list and technology stack are pending.",
+    problem: "Project-specific problem details are pending verification.", approach: ["Add project details from the original repository or brief."],
+    features: ["Project details to be confirmed."], stack: [], status: "Project showcase", accent: "from-purple-500/20 via-indigo-500/5 to-transparent",
+  }
 ];

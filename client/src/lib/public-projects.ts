@@ -18,6 +18,11 @@ function normalize(project: ApiProject): Project {
     accent: project.accent || "from-violet-500/20 via-purple-500/5 to-transparent",
     liveUrl: project.liveUrl || "",
     repositoryUrl: project.repositoryUrl || "",
+    coverImage: project.coverImage || "",
+    gallery: Array.isArray(project.gallery) ? project.gallery : [],
+    seoTitle: project.seoTitle || "",
+    seoDescription: project.seoDescription || "",
+    seoImage: project.seoImage || "",
   };
 }
 
