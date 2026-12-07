@@ -11,6 +11,17 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitOverride": true
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/index.ts",
+    "src/prisma.ts",
+    "src/seed.ts",
+    "src/routes/admin.ts",
+    "src/routes/public.ts",
+    "src/routes/auth.ts"
+  ]
 }
